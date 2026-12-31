@@ -80,7 +80,11 @@
       "name": "royalmime",
       "region": "EU",
       "tiers": {
-        "spearmace": "LT5"
+        "uhc": "HT5",
+        "og-vanilla": "LT4",
+        "spearmace": "LT5",
+        "smp-cart": "LT3",
+        "iron-pot": "LT4"
       }
     },
     {
