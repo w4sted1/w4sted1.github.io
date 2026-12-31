@@ -173,6 +173,14 @@
       "tiers": {
         "sword": "LT3"
       }
+    },
+    {
+      "id": "krrtecek",
+      "name": "krrtecek",
+      "region": "EU",
+      "tiers": {
+        "spearmace": "LT5"
+      }
     }
   ],
   "discords": [
