@@ -161,6 +161,14 @@
       "tiers": {
         "sword": "LT3"
       }
+    },
+    {
+      "id": "spelaren8",
+      "name": "spelaren8",
+      "region": "EU",
+      "tiers": {
+        "sword": "LT3"
+      }
     }
   ],
   "discords": [
