@@ -153,6 +153,14 @@
         "smp-cart": "LT3",
         "iron-pot": "LT4"
       }
+    },
+    {
+      "id": "rendy_mss",
+      "name": "Rendy_mss",
+      "region": "EU",
+      "tiers": {
+        "sword": "LT3"
+      }
     }
   ],
   "discords": [
