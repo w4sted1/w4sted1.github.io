@@ -148,7 +148,10 @@
       "region": "EU",
       "tiers": {
         "uhc": "LT3",
-        "og-vanilla": "LT3"
+        "og-vanilla": "LT3",
+        "vanilla": "HT5",
+        "smp-cart": "LT3",
+        "iron-pot": "LT4"
       }
     }
   ],
