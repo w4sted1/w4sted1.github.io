@@ -134,7 +134,7 @@
           </svg>
         </div>
 
-        <!-- Settings Gear Button (opens Admin Login mini-modal) -->
+        <!-- Settings Gear Button -->
         <button
           id="admin-settings-btn"
           type="button"
@@ -153,14 +153,12 @@
 
   <!-- Main Content -->
   <main class="max-w-[1680px] w-[96vw] mx-auto px-4 sm:px-6 py-8">
-    <!-- Gamemode Tabs -->
     <div id="gamemodeTabs" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6"></div>
 
-    <!-- Sync Status & Information Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <div id="syncStatus" class="text-xs sm:text-sm text-slate-400 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-        <span>Synchronizing data.json...</span>
+        <span>Synchronizing...</span>
       </div>
       <button
         type="button"
@@ -171,7 +169,6 @@
       </button>
     </div>
 
-    <!-- Leaderboard Table -->
     <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl">
       <div class="grid grid-cols-12 px-6 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 bg-white/[0.02]">
         <div class="col-span-6 sm:col-span-5">Player</div>
@@ -182,16 +179,14 @@
     </div>
   </main>
 
-  <!-- Clean Footer (no admin hints) -->
   <footer class="max-w-[1680px] w-[96vw] mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-400">
     <div>© 2026 RoyalTiers. All rights reserved.</div>
     <div>Minecraft PvP Tier Rankings</div>
   </footer>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-[90] hidden px-5 py-3 rounded-xl font-semibold text-sm shadow-2xl border"></div>
 
-  <!-- Admin Login Mini-Modal -->
+  <!-- Admin Login Modal -->
   <div id="adminLoginModal" class="modal-backdrop hidden">
     <div id="adminLoginCard" class="w-full max-w-md rounded-2xl bg-[#111827] border border-white/15 p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -213,7 +208,6 @@
               type="button"
               onclick="toggleAdminPasswordVisibility()"
               class="absolute right-2.5 top-2.5 text-slate-400 hover:text-white text-xs font-semibold px-1.5 py-1"
-              title="Show/Hide password"
             >
               <span id="adminEyeIcon">SHOW</span>
             </button>
@@ -228,13 +222,13 @@
     </div>
   </div>
 
-  <!-- Admin Panel Mini-Modal -->
+  <!-- Admin Panel Modal -->
   <div id="adminPanelModal" class="modal-backdrop hidden">
-    <div class="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-2xl bg-[#111827] border border-white/15 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl bg-[#111827] border border-white/15 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
         <div class="flex items-center gap-3">
           <h2 class="text-xl font-extrabold text-white">RoyalTiers Admin Panel</h2>
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300">data.json sync</span>
+          <span id="cloudBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300">Auto-Sync Ready</span>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold">Lock</button>
@@ -242,12 +236,11 @@
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="px-6 pt-3 border-b border-white/10 flex gap-2 overflow-x-auto">
         <button id="tab-players" type="button" onclick="switchAdminTab('players')" class="admin-tab px-4 py-2 rounded-t-lg text-sm font-bold bg-amber-500 text-slate-950">Players</button>
         <button id="tab-gamemodes" type="button" onclick="switchAdminTab('gamemodes')" class="admin-tab px-4 py-2 rounded-t-lg text-sm font-bold bg-white/5 text-slate-300">Gamemodes</button>
         <button id="tab-discords" type="button" onclick="switchAdminTab('discords')" class="admin-tab px-4 py-2 rounded-t-lg text-sm font-bold bg-white/5 text-slate-300">Discords</button>
-        <button id="tab-data" type="button" onclick="switchAdminTab('data')" class="admin-tab px-4 py-2 rounded-t-lg text-sm font-bold bg-white/5 text-slate-300">Data & Security</button>
+        <button id="tab-data" type="button" onclick="switchAdminTab('data')" class="admin-tab px-4 py-2 rounded-t-lg text-sm font-bold bg-white/5 text-slate-300">Live Sync & Backup</button>
       </div>
 
       <div id="adminPanelBody" class="p-6 overflow-y-auto space-y-5 flex-1"></div>
@@ -267,7 +260,7 @@
         <button type="button" onclick="closeModal('infoModal')" class="text-slate-400 hover:text-white text-xl">✕</button>
       </div>
       <p class="text-sm text-slate-300 leading-relaxed">
-        Rankings are synchronized from <code class="text-amber-300">./data.json</code> with cache-busting enabled so all visitors see the same leaderboard. Admins can export updated <code class="text-amber-300">data.json</code> directly from the Admin Panel.
+        When GitHub Token sync is configured in <strong>Live Sync & Backup</strong>, saving a player, gamemode, or Discord automatically commits <code class="text-amber-300">data.json</code> to GitHub so everyone sees the exact same leaderboard without manual exports.
       </p>
       <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 bg-black/30 p-3.5 rounded-xl border border-white/10">
         <div>HT1 / LT1: 60 / 45 pts</div>
@@ -301,16 +294,6 @@
       { id: 'smp-spear', name: 'SMP Spear', icon: 'smp-spear' }
     ];
 
-    const DEFAULT_PLAYERS = [
-      { id: 'coldified', name: 'coldified', region: 'EU', tiers: { 'og-vanilla': 'LT3', 'smp-cart': 'HT1', 'uhc': 'HT1', 'spearmace': 'LT1', 'sword': 'LT1', 'smp-spear': 'LT1', 'iron-pot': 'LT1', 'vanilla': 'LT2' } },
-      { id: 'itzrealme', name: 'ItzRealMe', region: 'NA', tiers: { 'sword': 'HT3', 'vanilla': 'HT1', 'iron-pot': 'HT1', 'og-vanilla': 'HT1', 'smp-cart': 'HT1', 'spearmace': 'LT2', 'smp-spear': 'LT2', 'uhc': 'LT2' } },
-      { id: 'swight', name: 'Swight', region: 'NA', tiers: { 'smp-cart': 'HT1', 'smp-spear': 'HT1', 'uhc': 'HT1', 'og-vanilla': 'HT2', 'spearmace': 'LT2', 'sword': 'LT2', 'iron-pot': 'LT2' } },
-      { id: 'janekv', name: 'janekv', region: 'EU', tiers: { 'sword': 'LT3', 'spearmace': 'HT4', 'smp-spear': 'HT1', 'smp-cart': 'HT1', 'iron-pot': 'HT1', 'og-vanilla': 'HT2', 'uhc': 'LT2', 'vanilla': 'LT2' } },
-      { id: 'kylaz', name: 'Kylaz', region: 'NA', tiers: { 'smp-cart': 'LT2', 'uhc': 'LT3', 'sword': 'LT3', 'vanilla': 'HT1', 'iron-pot': 'HT1', 'og-vanilla': 'HT1', 'spearmace': 'LT2' } },
-      { id: 'blvckwlf', name: 'BlvckWlf', region: 'EU', tiers: { 'sword': 'HT3', 'uhc': 'HT1', 'vanilla': 'HT1', 'spearmace': 'HT2', 'smp-spear': 'HT2', 'iron-pot': 'LT2' } },
-      { id: 'lurrn', name: 'Lurrn', region: 'EU', tiers: { 'uhc': 'LT3', 'spearmace': 'LT4', 'vanilla': 'HT1', 'iron-pot': 'HT1', 'smp-cart': 'HT2', 'sword': 'LT2' } }
-    ];
-
     const DEFAULT_DISCORDS = [
       { id: 'uhc', name: 'UHC', url: 'https://discord.gg/SjsABrZrQH' },
       { id: 'og-vanilla', name: 'OG Vanilla', url: 'https://discord.gg/zHSYFSZf4g' },
@@ -322,7 +305,6 @@
       { id: 'smp-spear', name: 'SMP Spear', url: 'https://discord.gg/nqMqQ7xp2R' }
     ];
 
-    // Custom SVG icons matching image_69e05d.png
     const GAMEMODE_ICONS = {
       overall: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>',
       uhc: '<svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#dc3c44" d="M12 21.2l-1.4-1.3C5.3 15.1 2 12.1 2 8.4 2 5.4 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.4 22 8.4c0 3.7-3.3 6.7-8.6 11.5L12 21.2z"/><path fill="#5c1318" d="M7.6 8.2c1.4.4 2.8 2 3.8 4.3-1.9-.3-3.4-1.8-3.8-4.3zm8.8 0c-.4 2.5-1.9 4-3.8 4.3 1-2.3 2.4-3.9 3.8-4.3z"/></svg>',
@@ -335,19 +317,51 @@
       'smp-spear': '<svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#3b82f6" d="M4.8 17.2L15.4 6.6l2 2L6.8 19.2l-2-2z"/><path fill="#38bdf8" d="M21.2 2.8l-2.9 6.6-4.5-4.5 7.4-2.1z"/><path fill="#1d4ed8" d="M3.1 20.9l1.7-4.3 2.6 2.6-4.3 1.7z"/></svg>'
     };
 
+    function inferGitHubConfig() {
+      const saved = JSON.parse(localStorage.getItem('royaltiers_gh_config') || 'null');
+      if (saved && saved.owner && saved.repo) return saved;
+      const host = window.location.hostname || '';
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+        return { owner, repo, branch: 'main', path: 'data.json', token: '' };
+      }
+      return { owner: 'w4sted1', repo: 'w4sted1.github.io', branch: 'main', path: 'data.json', token: '' };
+    }
+
+    let ghConfig = inferGitHubConfig();
     let gamemodes = structuredClone(DEFAULT_GAMEMODES);
-    let players = structuredClone(DEFAULT_PLAYERS);
+    let players = [];
     let discords = structuredClone(DEFAULT_DISCORDS);
     let adminPassword = localStorage.getItem('royaltiers_admin_password') || 'royal123';
     let activeTab = 'overall';
     let activeAdminTab = 'players';
+    let editingPlayerId = null;
     let adminMode = false;
     let secretKeyBuffer = '';
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
 
     function saveLocalState() {
       localStorage.setItem('royaltiers_gamemodes', JSON.stringify(gamemodes));
       localStorage.setItem('royaltiers_players', JSON.stringify(players));
       localStorage.setItem('royaltiers_discords', JSON.stringify(discords));
+    }
+
+    function buildPayload() {
+      return {
+        version: 1,
+        siteName: 'RoyalTiers',
+        gamemodes,
+        players,
+        discords
+      };
     }
 
     async function syncFromDataJson() {
@@ -368,7 +382,7 @@
         }
       } catch (err) {
         gamemodes = JSON.parse(localStorage.getItem('royaltiers_gamemodes') || 'null') || structuredClone(DEFAULT_GAMEMODES);
-        players = JSON.parse(localStorage.getItem('royaltiers_players') || 'null') || structuredClone(DEFAULT_PLAYERS);
+        players = JSON.parse(localStorage.getItem('royaltiers_players') || 'null') || [];
         discords = JSON.parse(localStorage.getItem('royaltiers_discords') || 'null') || structuredClone(DEFAULT_DISCORDS);
         if (statusEl) {
           statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span><span>Local fallback active (<strong>data.json</strong> unreachable)</span>';
@@ -380,6 +394,59 @@
       renderTabs();
       renderDiscords();
       renderLeaderboard();
+    }
+
+    async function pushDataToGitHub(reason = 'Update data.json from RoyalTiers Admin') {
+      saveLocalState();
+      if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo) {
+        return { ok: false, reason: 'no-token' };
+      }
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodeURIComponent(ghConfig.path || 'data.json')}`;
+      const headers = {
+        'Authorization': `Bearer ${ghConfig.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha = undefined;
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(ghConfig.branch || 'main')}`, { headers, cache: 'no-store' });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+
+      const content = toBase64Utf8(JSON.stringify(buildPayload(), null, 2) + '
+');
+      const putRes = await fetch(apiBase, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: reason,
+          content,
+          branch: ghConfig.branch || 'main',
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const errText = await putRes.text();
+        throw new Error(`GitHub API ${putRes.status}: ${errText.slice(0, 140)}`);
+      }
+      return { ok: true };
+    }
+
+    async function persistChanges(reason) {
+      renderLeaderboard();
+      try {
+        const res = await pushDataToGitHub(reason);
+        if (res.ok) {
+          showToast('Saved & synced to GitHub data.json for everyone!', 'success');
+        } else {
+          showToast('Saved locally. Add GitHub Token in Live Sync tab for auto-sync.', 'info');
+        }
+      } catch (err) {
+        showToast(`Local save OK, GitHub sync failed: ${err.message}`, 'error');
+      }
     }
 
     function getPlayerPoints(player) {
@@ -432,7 +499,7 @@
       const body = document.getElementById('leaderboardBody');
 
       let list = players.filter(p => {
-        if (query && !p.name.toLowerCase().includes(query) && !p.region.toLowerCase().includes(query)) {
+        if (query && !p.name.toLowerCase().includes(query) && !(p.region || '').toLowerCase().includes(query)) {
           return false;
         }
         if (activeTab !== 'overall') {
@@ -510,7 +577,7 @@
         const tier = player.tiers?.[g.id] || '—';
         return `<div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-white/5">
           <span class="text-sm font-semibold text-slate-200">${escapeHtml(g.name)}</span>
-          <span class="tier-badge tier-${tier} px-2.5 py-0.5 text-xs">${tier}</span>
+          ${tier === '—' ? '<span class="text-xs text-slate-500">—</span>' : `<span class="tier-badge tier-${tier} px-2.5 py-0.5 text-xs">${tier}</span>`}
         </div>`;
       }).join('');
 
@@ -552,7 +619,7 @@
       document.getElementById('discordDropdown').classList.toggle('hidden');
     }
 
-    // --- Admin Auth & Mini-Panel ---
+    // --- Admin Auth & Panel ---
     function openAdminLogin() {
       if (adminMode) {
         openAdminPanel('players');
@@ -604,6 +671,7 @@
 
     function logoutAdmin() {
       adminMode = false;
+      editingPlayerId = null;
       const badge = document.getElementById('adminBadge');
       badge.classList.add('hidden');
       badge.classList.remove('flex');
@@ -628,41 +696,103 @@
       renderAdminTabBody();
     }
 
+    function startEditPlayer(id) {
+      editingPlayerId = id;
+      switchAdminTab('players');
+    }
+
+    function cancelEditPlayer() {
+      editingPlayerId = null;
+      renderAdminTabBody();
+    }
+
     function renderAdminTabBody() {
       const body = document.getElementById('adminPanelBody');
+      const badge = document.getElementById('cloudBadge');
+      if (badge) {
+        badge.textContent = ghConfig.token ? 'Auto-Sync ON' : 'Manual Export (Add Token)';
+        badge.className = ghConfig.token
+          ? 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300'
+          : 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300';
+      }
 
       if (activeAdminTab === 'players') {
-        const modeOptions = gamemodes.filter(g => g.id !== 'overall').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
-        const tierOptions = TIER_ORDER.map(t => `<option value="${t}">${t}</option>`).join('');
-        body.innerHTML = `
-          <form onsubmit="addOrUpdatePlayer(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 bg-white/5 p-4 rounded-xl border border-white/10">
-            <input id="admPlayerName" required placeholder="Player IGN" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
-            <select id="admPlayerRegion" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white">
-              <option value="EU">EU</option>
-              <option value="NA">NA</option>
-              <option value="AS">AS</option>
-            </select>
-            <select id="admPlayerMode" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white">${modeOptions}</select>
-            <select id="admPlayerTier" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white">${tierOptions}</select>
-            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Save Player</button>
-          </form>
-          <div class="space-y-2">
-            ${players.map(p => `
-              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <div>
-                  <span class="font-bold text-white">${escapeHtml(p.name)}</span>
-                  <span class="ml-2 text-xs text-slate-400">${escapeHtml(p.region)} • ${getPlayerPoints(p)} pts</span>
-                </div>
-                <button type="button" onclick="deletePlayer('${p.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs font-bold">Delete</button>
+        const editing = players.find(p => p.id === editingPlayerId) || null;
+        const modes = gamemodes.filter(g => g.id !== 'overall');
+
+        const modeCards = modes.map(gm => {
+          const currentTier = editing?.tiers?.[gm.id] || '';
+          const options = ['<option value="">— None —</option>']
+            .concat(TIER_ORDER.map(t => `<option value="${t}" ${currentTier === t ? 'selected' : ''}>${t}</option>`))
+            .join('');
+          return `
+            <div class="p-3 rounded-xl bg-black/35 border border-white/10 flex flex-col gap-2">
+              <div class="flex items-center gap-2 text-sm font-bold text-white">
+                <span class="shrink-0">${GAMEMODE_ICONS[gm.icon] || ''}</span>
+                <span class="truncate">${escapeHtml(gm.name)}</span>
               </div>
-            `).join('')}
+              <select data-mode-id="${gm.id}" class="adm-tier-select w-full px-2.5 py-2 rounded-lg bg-[#111827] border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-amber-400">
+                ${options}
+              </select>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <form onsubmit="savePlayerWithAllTiers(event)" class="space-y-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">${editing ? `Edit Player: ${escapeHtml(editing.name)}` : 'Add / Edit Player & All Tiers'}</h3>
+              ${editing ? `<button type="button" onclick="cancelEditPlayer()" class="text-xs font-bold text-slate-300 hover:text-white underline">Cancel Edit</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="admPlayerName" required value="${escapeAttr(editing?.name || '')}" placeholder="Minecraft IGN" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+              <select id="admPlayerRegion" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="EU" ${(editing?.region || 'EU') === 'EU' ? 'selected' : ''}>EU</option>
+                <option value="NA" ${editing?.region === 'NA' ? 'selected' : ''}>NA</option>
+                <option value="AS" ${editing?.region === 'AS' ? 'selected' : ''}>AS</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Gamemode Tiers (select only the modes the player has)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                ${modeCards}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-slate-400">${ghConfig.token ? 'Auto-commits to GitHub data.json on save.' : 'Tip: Add a GitHub Token in Live Sync & Backup so everyone updates automatically.'}</span>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">
+                ${editing ? 'Update & Sync Player' : 'Save & Sync Player'}
+              </button>
+            </div>
+          </form>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Current Players (${players.length})</div>
+            ${players.length ? players.map(p => `
+              <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="flex items-center gap-3">
+                  <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/40" class="w-9 h-9 rounded-lg" onerror="this.style.display='none'" />
+                  <div>
+                    <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+                    <span class="ml-2 text-xs text-slate-400">${escapeHtml(p.region || 'EU')} • ${getPlayerPoints(p)} pts</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="startEditPlayer('${p.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 text-xs font-bold">Edit Tiers</button>
+                  <button type="button" onclick="deletePlayer('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs font-bold">Delete</button>
+                </div>
+              </div>
+            `).join('') : '<div class="p-6 text-center text-sm text-slate-400 rounded-xl bg-white/[0.02] border border-white/10">No players yet. Add one above.</div>'}
           </div>
         `;
       } else if (activeAdminTab === 'gamemodes') {
         body.innerHTML = `
           <form onsubmit="addGamemode(event)" class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/10">
             <input id="admGmName" required placeholder="New gamemode name" class="flex-1 px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">Add</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">Add & Sync</button>
           </form>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
             ${gamemodes.map(g => `<div class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-semibold flex items-center gap-2">${GAMEMODE_ICONS[g.icon] || ''}<span>${escapeHtml(g.name)}</span></div>`).join('')}
@@ -673,7 +803,7 @@
           <form onsubmit="addDiscord(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white/5 p-4 rounded-xl border border-white/10">
             <input id="admDiscName" required placeholder="Server Name" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
             <input id="admDiscUrl" required type="url" placeholder="https://discord.gg/..." class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">Add Discord</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">Add & Sync</button>
           </form>
           <div class="space-y-2">
             ${discords.map((d, i) => `
@@ -687,18 +817,28 @@
       } else {
         body.innerHTML = `
           <div class="space-y-5">
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
-              <h3 class="font-bold text-white">Synchronize data.json</h3>
-              <p class="text-xs text-slate-300">Export the exact RoyalTiers <code class="text-amber-300">data.json</code> file and upload/overwrite it next to your HTML file on GitHub Pages / hosting so all POVs stay identical.</p>
+            <form onsubmit="saveGitHubConfig(event)" class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
+              <h3 class="font-bold text-white">Automatic GitHub Sync (No Manual Export Needed)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Create a GitHub fine-grained Personal Access Token with <strong>Contents: Read and write</strong> permission on your repo. Once saved here, every admin edit commits <code class="text-amber-300">data.json</code> directly to GitHub.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input id="ghOwner" required value="${escapeAttr(ghConfig.owner)}" placeholder="Owner (e.g. w4sted1)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
+                <input id="ghRepo" required value="${escapeAttr(ghConfig.repo)}" placeholder="Repo (e.g. w4sted1.github.io)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
+                <input id="ghBranch" required value="${escapeAttr(ghConfig.branch || 'main')}" placeholder="Branch (main)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
+                <input id="ghPath" required value="${escapeAttr(ghConfig.path || 'data.json')}" placeholder="Path (data.json)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
+              </div>
+              <input id="ghToken" type="password" value="${escapeAttr(ghConfig.token || '')}" placeholder="GitHub Token (github_pat_... or ghp_...)" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm text-white" />
               <div class="flex flex-wrap gap-3">
-                <button type="button" onclick="exportDataJson()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Export data.json</button>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Save & Sync Now</button>
+                <button type="button" onclick="exportDataJson()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm">Backup Export data.json</button>
                 <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm cursor-pointer">
                   Import JSON
                   <input type="file" accept="application/json" onchange="importDataJsonFile(event)" class="hidden" />
                 </label>
-                <button type="button" onclick="syncFromDataJson()" class="px-4 py-2.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 font-bold text-sm">Force Re-sync</button>
               </div>
-            </div>
+            </form>
+
             <form onsubmit="changeAdminPassword(event)" class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
               <h3 class="font-bold text-white">Change Admin Password</h3>
               <div class="flex gap-3">
@@ -711,77 +851,85 @@
       }
     }
 
-    function addOrUpdatePlayer(e) {
+    async function savePlayerWithAllTiers(e) {
       e.preventDefault();
       const name = document.getElementById('admPlayerName').value.trim();
       const region = document.getElementById('admPlayerRegion').value;
-      const mode = document.getElementById('admPlayerMode').value;
-      const tier = document.getElementById('admPlayerTier').value;
       if (!name) return;
-      const id = name.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-      let existing = players.find(p => p.id === id || p.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.name = name;
-        existing.region = region;
-        existing.tiers = existing.tiers || {};
-        existing.tiers[mode] = tier;
+
+      const tiers = {};
+      document.querySelectorAll('.adm-tier-select').forEach(sel => {
+        const modeId = sel.dataset.modeId;
+        if (sel.value) tiers[modeId] = sel.value;
+      });
+
+      const id = editingPlayerId || name.toLowerCase().replace(/[^a-z0-9_-]/g, '') || `player-${Date.now()}`;
+      const existingIdx = players.findIndex(p => p.id === id || p.name.toLowerCase() === name.toLowerCase());
+      const record = { id: existingIdx >= 0 ? players[existingIdx].id : id, name, region, tiers };
+
+      if (existingIdx >= 0) {
+        players[existingIdx] = record;
       } else {
-        players.push({ id, name, region, tiers: { [mode]: tier } });
+        players.push(record);
       }
-      saveLocalState();
-      renderLeaderboard();
+
+      editingPlayerId = null;
       renderAdminTabBody();
-      showToast(`Saved ${name} (${mode}: ${tier})`, 'success');
+      await persistChanges(`Save player ${name}`);
     }
 
-    function deletePlayer(id) {
+    async function deletePlayer(id) {
       players = players.filter(p => p.id !== id);
-      saveLocalState();
-      renderLeaderboard();
+      if (editingPlayerId === id) editingPlayerId = null;
       renderAdminTabBody();
-      showToast('Player deleted', 'info');
+      await persistChanges(`Delete player ${id}`);
     }
 
-    function addGamemode(e) {
+    async function addGamemode(e) {
       e.preventDefault();
       const name = document.getElementById('admGmName').value.trim();
       if (!name) return;
       const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (!id || gamemodes.some(g => g.id === id)) return showToast('Gamemode already exists', 'error');
       gamemodes.push({ id, name, icon: 'overall' });
-      saveLocalState();
       renderTabs();
       renderAdminTabBody();
-      showToast(`Added ${name}`, 'success');
+      await persistChanges(`Add gamemode ${name}`);
     }
 
-    function addDiscord(e) {
+    async function addDiscord(e) {
       e.preventDefault();
       const name = document.getElementById('admDiscName').value.trim();
       const url = document.getElementById('admDiscUrl').value.trim();
       discords.push({ id: `discord-${Date.now()}`, name, url });
-      saveLocalState();
       renderDiscords();
       renderAdminTabBody();
-      showToast('Discord added', 'success');
+      await persistChanges(`Add Discord ${name}`);
     }
 
-    function deleteDiscord(index) {
+    async function deleteDiscord(index) {
       discords.splice(index, 1);
-      saveLocalState();
       renderDiscords();
+      renderAdminTabBody();
+      await persistChanges('Remove Discord link');
+    }
+
+    async function saveGitHubConfig(e) {
+      e.preventDefault();
+      ghConfig = {
+        owner: document.getElementById('ghOwner').value.trim(),
+        repo: document.getElementById('ghRepo').value.trim(),
+        branch: document.getElementById('ghBranch').value.trim() || 'main',
+        path: document.getElementById('ghPath').value.trim() || 'data.json',
+        token: document.getElementById('ghToken').value.trim()
+      };
+      localStorage.setItem('royaltiers_gh_config', JSON.stringify(ghConfig));
+      await persistChanges('Sync RoyalTiers data.json');
       renderAdminTabBody();
     }
 
     function exportDataJson() {
-      const payload = {
-        version: 1,
-        siteName: 'RoyalTiers',
-        gamemodes,
-        players,
-        discords
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -791,11 +939,11 @@
       showToast('Exported data.json', 'success');
     }
 
-    function importDataJsonFile(e) {
+    async function importDataJsonFile(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const json = JSON.parse(String(reader.result));
           if (!Array.isArray(json.gamemodes) || !Array.isArray(json.players)) {
@@ -804,12 +952,10 @@
           gamemodes = json.gamemodes;
           players = json.players;
           discords = Array.isArray(json.discords) ? json.discords : [];
-          saveLocalState();
           renderTabs();
           renderDiscords();
-          renderLeaderboard();
           renderAdminTabBody();
-          showToast('Imported data.json', 'success');
+          await persistChanges('Import data.json');
         } catch (err) {
           showToast('Invalid JSON file', 'error');
         }
@@ -856,7 +1002,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function escapeHtml(str) {
@@ -901,3 +1047,4 @@
   </script>
 </body>
 </html>
+
