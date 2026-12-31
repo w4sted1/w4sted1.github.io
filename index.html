@@ -1184,3 +1184,24 @@
   </script>
 </body>
 </html>
+function importRoyalTiersData(json) {
+  if (!json || !Array.isArray(json.gamemodes) || !Array.isArray(json.players)) {
+    throw new Error('Neplatný formát RoyalTiers JSON souboru.');
+  }
+
+  const nextGamemodes = json.gamemodes;
+  const nextPlayers = json.players;
+  const nextDiscords = Array.isArray(json.discords) ? json.discords : [];
+
+  localStorage.setItem('royaltiers_gamemodes', JSON.stringify(nextGamemodes));
+  localStorage.setItem('royaltiers_players', JSON.stringify(nextPlayers));
+  localStorage.setItem('royaltiers_discords', JSON.stringify(nextDiscords));
+
+  gamemodes = nextGamemodes;
+  players = nextPlayers;
+  discords = nextDiscords;
+
+  renderTabs();
+  renderDiscords();
+  renderLeaderboard();
+}
