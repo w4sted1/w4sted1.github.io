@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "siteName": "RoyalTiers",
+  "gamemodes": [
+    {
+      "id": "overall",
+      "name": "Overall",
+      "icon": "overall"
+    },
+    {
+      "id": "uhc",
+      "name": "UHC",
+      "icon": "uhc"
+    },
+    {
+      "id": "og-vanilla",
+      "name": "OG Vanilla",
+      "icon": "og-vanilla"
+    },
+    {
+      "id": "sword",
+      "name": "Sword",
+      "icon": "sword"
+    },
+    {
+      "id": "spearmace",
+      "name": "SpearMace",
+      "icon": "spearmace"
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla",
+      "icon": "vanilla"
+    },
+    {
+      "id": "smp-cart",
+      "name": "SMP Cart",
+      "icon": "smp-cart"
+    },
+    {
+      "id": "iron-pot",
+      "name": "Iron Pot",
+      "icon": "iron-pot"
+    },
+    {
+      "id": "smp-spear",
+      "name": "SMP Spear",
+      "icon": "smp-spear"
+    }
+  ],
+  "players": [
+    {
+      "id": "coldified",
+      "name": "coldified",
+      "region": "EU",
+      "tiers": {
+        "og-vanilla": "LT3",
+        "smp-cart": "HT1",
+        "uhc": "HT1",
+        "spearmace": "LT1",
+        "sword": "LT1",
+        "smp-spear": "LT1",
+        "iron-pot": "LT1",
+        "vanilla": "LT2"
+      }
+    },
+    {
+      "id": "itzrealme",
+      "name": "ItzRealMe",
+      "region": "NA",
+      "tiers": {
+        "sword": "HT3",
+        "vanilla": "HT1",
+        "iron-pot": "HT1",
+        "og-vanilla": "HT1",
+        "smp-cart": "HT1",
+        "spearmace": "LT2",
+        "smp-spear": "LT2",
+        "uhc": "LT2"
+      }
+    },
+    {
+      "id": "swight",
+      "name": "Swight",
+      "region": "NA",
+      "tiers": {
+        "smp-cart": "HT1",
+        "smp-spear": "HT1",
+        "uhc": "HT1",
+        "og-vanilla": "HT2",
+        "spearmace": "LT2",
+        "sword": "LT2",
+        "iron-pot": "LT2"
+      }
+    },
+    {
+      "id": "janekv",
+      "name": "janekv",
+      "region": "EU",
+      "tiers": {
+        "sword": "LT3",
+        "spearmace": "HT4",
+        "smp-spear": "HT1",
+        "smp-cart": "HT1",
+        "iron-pot": "HT1",
+        "og-vanilla": "HT2",
+        "uhc": "LT2",
+        "vanilla": "LT2"
+      }
+    },
+    {
+      "id": "kylaz",
+      "name": "Kylaz",
+      "region": "NA",
+      "tiers": {
+        "smp-cart": "LT2",
+        "uhc": "LT3",
+        "sword": "LT3",
+        "vanilla": "HT1",
+        "iron-pot": "HT1",
+        "og-vanilla": "HT1",
+        "spearmace": "LT2"
+      }
+    },
+    {
+      "id": "blvckwlf",
+      "name": "BlvckWlf",
+      "region": "EU",
+      "tiers": {
+        "sword": "HT3",
+        "uhc": "HT1",
+        "vanilla": "HT1",
+        "spearmace": "HT2",
+        "smp-spear": "HT2",
+        "iron-pot": "LT2"
+      }
+    },
+    {
+      "id": "lurrn",
+      "name": "Lurrn",
+      "region": "EU",
+      "tiers": {
+        "uhc": "LT3",
+        "spearmace": "LT4",
+        "vanilla": "HT1",
+        "iron-pot": "HT1",
+        "smp-cart": "HT2",
+        "sword": "LT2"
+      }
+    }
+  ],
+  "discords": [
+    {
+      "id": "uhc",
+      "name": "UHC",
+      "url": "https://discord.gg/SjsABrZrQH"
+    },
+    {
+      "id": "og-vanilla",
+      "name": "OG Vanilla",
+      "url": "https://discord.gg/zHSYFSZf4g"
+    },
+    {
+      "id": "sword",
+      "name": "Sword",
+      "url": "https://discord.gg/AXpKu65X7s"
+    },
+    {
+      "id": "spearmace",
+      "name": "SpearMace",
+      "url": "https://discord.gg/8mJU2mTASM"
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla",
+      "url": "https://discord.gg/nQdCHjCnZ3"
+    },
+    {
+      "id": "smp-cart",
+      "name": "SMP Cart",
+      "url": "https://discord.gg/kRR3AHPXzr"
+    },
+    {
+      "id": "iron-pot",
+      "name": "Iron Pot",
+      "url": "https://discord.gg/Ct6j6CfBCF"
+    },
+    {
+      "id": "smp-spear",
+      "name": "SMP Spear",
+      "url": "https://discord.gg/nqMqQ7xp2R"
+    }
+  ]
+}
