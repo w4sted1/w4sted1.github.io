@@ -198,6 +198,14 @@
       "tiers": {
         "smp-spear": "LT3"
       }
+    },
+    {
+      "id": "honzama_",
+      "name": "honzama_",
+      "region": "EU",
+      "tiers": {
+        "spearmace": "LT3"
+      }
     }
   ],
   "discords": [
