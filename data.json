@@ -190,6 +190,14 @@
       "tiers": {
         "vanilla": "LT3"
       }
+    },
+    {
+      "id": "_enzos",
+      "name": "_enzos",
+      "region": "EU",
+      "tiers": {
+        "smp-spear": "LT3"
+      }
     }
   ],
   "discords": [
