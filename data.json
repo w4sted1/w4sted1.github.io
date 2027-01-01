@@ -184,27 +184,22 @@
       }
     },
     {
-      "id": "darkhonzacz",
-      "name": "darkhonzacz",
+      "id": "wlagg",
+      "name": "wlagg",
       "region": "EU",
       "tiers": {
+        "uhc": "HT4",
+        "spearmace": "HT4",
         "vanilla": "LT3"
       }
     },
     {
-      "id": "_enzos",
-      "name": "_enzos",
+      "id": "upindana",
+      "name": "upindana",
       "region": "EU",
       "tiers": {
-        "smp-spear": "LT3"
-      }
-    },
-    {
-      "id": "honzama_",
-      "name": "honzama_",
-      "region": "EU",
-      "tiers": {
-        "spearmace": "LT3"
+        "spearmace": "LT5",
+        "iron-pot": "LT4"
       }
     }
   ],
