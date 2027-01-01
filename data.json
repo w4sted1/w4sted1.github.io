@@ -182,16 +182,6 @@
       "tiers": {
         "spearmace": "LT5"
       }
-    },
-    {
-      "id": "wlagg",
-      "name": "wlagg",
-      "region": "EU",
-      "tiers": {
-        "uhc": "HT4",
-        "spearmace": "HT4",
-        "vanilla": "LT3"
-      }
     }
   ],
   "discords": [
