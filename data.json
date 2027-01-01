@@ -201,6 +201,14 @@
         "spearmace": "LT5",
         "iron-pot": "LT4"
       }
+    },
+    {
+      "id": "honzama_",
+      "name": "honzama_",
+      "region": "EU",
+      "tiers": {
+        "spearmace": "LT3"
+      }
     }
   ],
   "discords": [
