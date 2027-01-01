@@ -182,6 +182,14 @@
       "tiers": {
         "spearmace": "LT5"
       }
+    },
+    {
+      "id": "darkhonzacz",
+      "name": "darkhonzacz",
+      "region": "EU",
+      "tiers": {
+        "vanilla": "LT3"
+      }
     }
   ],
   "discords": [
